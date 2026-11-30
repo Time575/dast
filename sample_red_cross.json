@@ -42,5 +42,6 @@
             "colorId": 1
         }
     ],
-    "pixelPerDot": 100
+    "pixelPerDot": 100,
+    "backgroundTransparent": true
 }

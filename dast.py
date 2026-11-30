@@ -78,10 +78,13 @@ def main():
     dots: list[Dot] = list()
     for dotDict in dastDict["dots"]:
         dots.append(Dot(dotDict))
+    
     if "pixelPerDot" in dastDict:
-        pixelPerDot = dastDict["pixelPerDot"]
+        pixelPerDot: int = dastDict["pixelPerDot"]
     else:
-        pixelPerDot = 1
+        pixelPerDot: int = 1
+
+    backgroundTransparent:bool = "backgroundTransparent" in dastDict
 
     size.width *= pixelPerDot
     size.height *= pixelPerDot
@@ -90,8 +93,12 @@ def main():
     if colorCount == 0:
         print("Invalid dast file. At least one color should exist in the Palette object.")
         return
-    
-    img = Image.new('RGB', size.as_tuple(), palette.colors[0].as_tuple())
+
+    if backgroundTransparent:
+        alpha = 0
+    else:
+        alpha = 255
+    img = Image.new('RGBA', size.as_tuple(), (*palette.colors[0].as_tuple(), alpha))
 
     for dot in dots:
         x = dot.x
@@ -107,7 +114,10 @@ def main():
 
         for dx in range(x * pixelPerDot, x * pixelPerDot + pixelPerDot):
             for dy in range(y * pixelPerDot, y * pixelPerDot + pixelPerDot):
-                img.putpixel((dx, dy), palette.colors[colorId].as_tuple())
+                alpha = 255
+                if backgroundTransparent and colorId == 0:
+                    alpha = 0
+                img.putpixel((dx, dy), (*palette.colors[colorId].as_tuple(), alpha))
 
     imagePath = sys.argv[2]
     img.save(imagePath, "png")
