@@ -71,3 +71,6 @@ python .\dast.py <入力 json ファイルのパス> <出力画像のパス>
 |pixelPerDot (optional) | 出力される画像の中で 1 ドットが何ピクセルで描かれるか。上のサンプルの場合、3x3の各ドットが100x100ピクセルで描かれるので、出力画像のサイズは 300x300 になる。指定がない場合は1ドット=1ピクセルになる。 |
 |backgroundTransparent (optional)| true の場合、背景色を指定したところは透明になる。|
 
+上記サンプルを入力したら以下が出力される。
+
+![red_cross](./red_cross.png)
